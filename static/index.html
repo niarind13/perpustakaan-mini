@@ -1,0 +1,435 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perpustakaan Mini</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      max-width: 1000px;
+      margin: 35px auto;
+      padding: 20px;
+      background: #f1f5fb;
+      color: #26354d;
+    }
+
+    h1 {
+      color: white;
+      margin: 0;
+      font-size: 30px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #193b69, #3676b9);
+      padding: 35px;
+      border-radius: 16px;
+      color: white;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 15px rgba(25, 59, 105, 0.15);
+    }
+
+    .header p {
+      margin-bottom: 0;
+      color: #dceaff;
+      font-size: 14px;
+    }
+
+    .form-container,
+    .table-container {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 12px rgba(30, 55, 90, 0.06);
+    }
+
+    h2 {
+      font-size: 19px;
+      color: #193b69;
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    input, select, button {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 11px 13px;
+      border-radius: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid #d5dfec;
+      background: #fbfdff;
+      outline: none;
+      color: #26354d;
+    }
+
+    input:focus, select:focus {
+      border-color: #3676b9;
+      box-shadow: 0 0 0 3px rgba(54, 118, 185, 0.1);
+    }
+
+    form button {
+      grid-column: span 2;
+      border: none;
+      background: #2866a6;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    form button:hover {
+      background: #193b69;
+    }
+
+    #pesan {
+      font-weight: 600;
+      min-height: 1.4em;
+      font-size: 14px;
+      margin: 12px 0;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      min-width: 600px;
+    }
+
+    th {
+      background: #eaf1fa;
+      color: #193b69;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 14px 12px;
+      text-align: left;
+    }
+
+    td {
+      border-bottom: 1px solid #edf0f5;
+      padding: 13px 12px;
+      font-size: 13px;
+      color: #43516a;
+    }
+
+    tr:hover td {
+      background: #f8fbff;
+    }
+
+    td button {
+      border: none;
+      padding: 7px 11px;
+      margin: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #e3efff;
+      color: #245c96;
+    }
+
+    td button:hover {
+      background: #cbdfff;
+    }
+
+    td button:last-child {
+      background: #ffebeb;
+      color: #c03939;
+    }
+
+    td button:last-child:hover {
+      background: #ffd5d5;
+    }
+
+    .footer {
+      text-align: center;
+      color: #8b99ad;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        margin: 10px auto;
+        padding: 12px;
+      }
+
+      .header {
+        padding: 25px 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .form-container,
+      .table-container {
+        padding: 18px;
+      }
+
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      form button {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>📚 Perpustakaan Mini</h1>
+    <p>Selamat datang di sistem informasi perpustakaan sederhana.</p>
+    <p>Kelola koleksi buku dan majalah dengan lebih mudah.</p>
+  </div>
+
+  <div class="form-container">
+    <h2>＋ Tambah Koleksi</h2>
+
+    <form id="form">
+
+      <select id="tipe">
+        <option value="buku">Buku</option>
+        <option value="majalah">Majalah</option>
+      </select>
+
+      <input id="judul" placeholder="Judul">
+
+      <input id="penulis" placeholder="Penulis/Penerbit">
+
+      <input id="tahun" type="number" placeholder="Tahun">
+
+      <button>Tambah Koleksi</button>
+
+    </form>
+  </div>
+
+  <div class="table-container">
+    <h2>📖 Daftar Koleksi Perpustakaan</h2>
+
+    <p style="font-size:13px; color:#8492a6;">
+      Berikut merupakan daftar buku dan majalah yang tersedia.
+    </p>
+
+    <p id="pesan"></p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Judul</th>
+          <th>Keterangan</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+
+      <tbody id="isi"></tbody>
+
+    </table>
+  </div>
+
+  <div class="footer">
+    © 2026 Perpustakaan Mini | Sistem Informasi Perpustakaan
+  </div>
+
+  <script>
+
+    const $ = (id) => document.getElementById(id);
+
+    function tampilPesan(teks, error = false) {
+      $("pesan").textContent = teks;
+      $("pesan").style.color = error ? "crimson" : "green";
+    }
+
+    async function panggil(url, method = "GET", body) {
+
+      let respons;
+
+      try {
+        respons = await fetch(url, {
+          method,
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+
+      } catch {
+        throw new Error("Tidak dapat terhubung ke server");
+      }
+
+      let hasil;
+
+      try {
+        hasil = await respons.json();
+
+      } catch {
+        throw new Error(
+          `Respons server tidak valid (HTTP ${respons.status})`
+        );
+      }
+
+      if (!hasil.sukses) {
+        throw new Error(
+          `${respons.status}: ${hasil.error}`
+        );
+      }
+
+      return hasil.data;
+    }
+
+    async function muat() {
+
+      const data = await panggil("/api/bahan");
+
+      $("isi").replaceChildren();
+
+      for (const b of data) {
+
+        const tr = document.createElement("tr");
+
+        for (const nilai of [
+          b.id,
+          b.judul,
+          b.keterangan,
+          b.tersedia ? "Tersedia" : "Dipinjam"
+        ]) {
+          tr.insertCell().textContent = nilai;
+        }
+
+        const aksi = tr.insertCell();
+
+        aksi.append(
+          tombol(
+            b.tersedia ? "Pinjam" : "Kembalikan",
+            () => b.tersedia
+              ? pinjam(b.id)
+              : kembali(b.id)
+          ),
+
+          tombol(
+            "Hapus",
+            () => panggil(`/api/bahan/${b.id}`, "DELETE")
+          )
+        );
+
+        $("isi").append(tr);
+      }
+    }
+
+    function tombol(label, aksi) {
+
+      const t = document.createElement("button");
+
+      t.textContent = label;
+
+      t.onclick = () => jalankan(aksi);
+
+      return t;
+    }
+
+    function pinjam(id) {
+
+      const peminjam = prompt("Nama peminjam:") ?? "";
+
+      return panggil(
+        `/api/bahan/${id}/pinjam`,
+        "POST",
+        { peminjam }
+      );
+    }
+
+    async function kembali(id) {
+
+      const isian = prompt(
+        "Terlambat berapa hari?",
+        "0"
+      );
+
+      const hari_telat = isian?.trim()
+        ? Number(isian)
+        : null;
+
+      const hasil = await panggil(
+        `/api/bahan/${id}/kembali`,
+        "POST",
+        { hari_telat }
+      );
+
+      return `Dikembalikan. Denda: Rp${hasil.denda}`;
+    }
+
+    async function jalankan(aksi) {
+
+      try {
+
+        const info = await aksi();
+
+        await muat();
+
+        tampilPesan(
+          typeof info === "string"
+            ? info
+            : "Berhasil"
+        );
+
+      } catch (e) {
+
+        tampilPesan(e.message, true);
+
+      }
+    }
+
+    $("form").onsubmit = (event) => {
+
+      event.preventDefault();
+
+      jalankan(async () => {
+
+        await panggil(
+          "/api/bahan",
+          "POST",
+          {
+            tipe: $("tipe").value,
+            judul: $("judul").value,
+            penulis: $("penulis").value,
+            tahun: Number($("tahun").value),
+          }
+        );
+
+        $("form").reset();
+
+      });
+    };
+
+    muat().catch(
+      (e) => tampilPesan(e.message, true)
+    );
+
+  </script>
+
+</body>
+</html>
